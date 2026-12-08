@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "LonelyRunner.tight_18_325",
+    "LonelyRunner.tight_18_343",
+    "LonelyRunner.lrc_pred_prime_iff_heavyPairs",
+    "LonelyRunner.dyadic_critical_odd_mod4_eq_3",
+    "LonelyRunner.dyadic_critical_odd_le_5000",
+    "LonelyRunner.dyadic_critical_mixed_ge_19",
+    "LonelyRunner.hasLR_of_prime_offset",
+    "LonelyRunner.hasLR_of_two_mul_add_three_prime",
+    "LonelyRunner.hasLR_punctured_triple_box"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

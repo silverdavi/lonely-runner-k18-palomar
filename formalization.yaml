@@ -1,0 +1,146 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Lonely runner conjecture (K = 18 companion): tight-orbit lifting, prime two-layer equivalence, dyadic critical-split, and bounded speeds beyond 2K"
+  description: >
+    Lean 4 + Mathlib formalization of 9 unconditional theorems accompanying the 19-runner (K = 18)
+    lonely runner conjecture manuscript:
+    (1) tight-orbit polynomial-method theorems for K = 18 (tight_18_325 at Q0 = 325 and
+    tight_18_343 at Q0 = 343): for every modulus Q >= Q0 coprime to 19 and every integer tuple
+    x : Fin 18 -> Z with x_j = j + 1 (mod Q) for all j and at least one entry not divisible by 19,
+    there exists a real time t at which every scaled entry t * x_j has distance at least 1 / 19
+    from the nearest integer;
+    (2) prime-count two-layer equivalence (lrc_pred_prime_iff_heavyPairs): for every prime p >= 5,
+    LRC(p - 1) holds if and only if every heavy pair (U, W) (with U consisting of positive integers
+    not divisible by p of size (p + 1) / 2 <= |U| <= p - 2, and W consisting of positive integers
+    of size 1 <= |W| <= p - 1 - |U|) admits x : R and j : Z clearing W at x and U at (x + j) / p
+    to distance at least 1 / p;
+    (3) dyadic critical-split theorems on the grid k / (H * p) with H = 2 ^ floor(log2(p - 1)),
+    showing every critical split (U, W) with |U| = (p + 1) / 2 (positive, coprime to p) and
+    |W| <= (p - 3) / 2 (positive) admits an integer grid witness clearing both U and p * W to
+    distance at least 1 / p when p >= 5 is prime with p = 3 (mod 4) and all w in W are odd
+    (dyadic_critical_odd_mod4_eq_3), when p is any prime with 5 <= p <= 5000 and all w in W are odd
+    (dyadic_critical_odd_le_5000), or when p >= 19 is prime with p = 3 (mod 4) and 4 does not
+    divide any w in W (dyadic_critical_mixed_ge_19); and
+    (4) bounded-speed theorems beyond 2K: whenever 1 <= c, 3c <= K + 1, and 2(K + 1) + c is prime,
+    every K-subset of {1, ..., 2(K + 1) - 2c + 2} clears 1 / (K + 1) (hasLR_of_prime_offset); in
+    particular, when 2K + 3 is prime, every K-subset of {1, ..., 2K + 2} clears 1 / (K + 1)
+    (hasLR_of_two_mul_add_three_prime), and every K-subset of {1, ..., 3K + 2} \ {2K + 3} (or up
+    to {1, ..., 3K + 3} \ {2K + 3} when K + 1 is also prime) clears 1 / (K + 1)
+    (hasLR_punctured_triple_box).
+  authors:
+    - name: "David H. Silver"
+      orcid: "0000-0002-3071-304X"
+  responsible_maintainers:
+    - "David H. Silver"
+  license: "MIT"
+
+sources:
+  - title: "The lonely runner conjecture for 19 runners and unconditional Lean 4 companion theorems"
+    authors: ["David H. Silver"]
+    id: "https://doi.org/10.5281/zenodo.24822931"
+    type: "preprint"
+    relationship: "formalizes"
+    author_endorsement: "participated"
+    note: "Companion manuscript and certificate archive (https://github.com/silverdavi/lonely-runner/tree/k18)."
+  - title: "Eleven, twelve, and thirteen lonely runners"
+    authors: ["T. Sungkawichai", "T. Trakulthongchai"]
+    id: "https://arxiv.org/abs/2604.23906"
+    type: "preprint"
+    location: "Proposition 4.4"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: "Polynomial-method tight-orbit lifting applied at K = 18 in tight_18_325 and tight_18_343."
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "math.CO"
+  msc2020:
+    - "11J13"
+    - "11B75"
+    - "05D10"
+
+status:
+  scope: >
+    Challenge.lean exposes 9 unconditional theorem statements (with deliberate `by sorry`
+    placeholders, as required by Comparator) whose proofs in Solution.lean and the 26 proof modules
+    under LonelyRunner/ compile with zero sorry, zero native_decide, and only the three standard
+    Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). All 27 proof modules outside
+    Challenge.lean start with `module` and compile with zero sorry; Comparator verifies the
+    Solution proofs against Challenge.lean. Conditional K = 18 prime-sieve reduction theorems in
+    LonelyRunner/K18Sieve.lean and LonelyRunner/LedgerK18.lean take external prime-gate cover
+    certificates as explicit hypotheses and are not placed in Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "LonelyRunner.tight_18_325"
+      file: "LonelyRunner/K18Numerics.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "LonelyRunner.tight_18_343"
+      file: "LonelyRunner/K18Numerics.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "LonelyRunner.lrc_pred_prime_iff_heavyPairs"
+      file: "LonelyRunner/PrimeTwoLayer.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "LonelyRunner.dyadic_critical_odd_mod4_eq_3"
+      file: "LonelyRunner/DyadicCriticalSplit.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "LonelyRunner.dyadic_critical_odd_le_5000"
+      file: "LonelyRunner/DyadicCriticalSplit.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "LonelyRunner.dyadic_critical_mixed_ge_19"
+      file: "LonelyRunner/DyadicCriticalSplit.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "LonelyRunner.hasLR_of_prime_offset"
+      file: "LonelyRunner/BoundedBeyond2K.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "LonelyRunner.hasLR_of_two_mul_add_three_prime"
+      file: "LonelyRunner/BoundedBeyond2K.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "LonelyRunner.hasLR_punctured_triple_box"
+      file: "LonelyRunner/BoundedBeyond2K.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Human-directed multi-agent CLI orchestration"
+      tool_setup: "Lean 4.36.0 + Mathlib, lake comparator, and Palomar preflight workflow"
+  notes: >
+    Proofs and Lean 4 formalizations were developed in a human-directed, agent-assisted workflow.
+    Automated checks (`lake build`, `lake comparator`, and `.github/workflows/palomar-preflight.yml`)
+    verify compilation, zero `sorry` across the 27 proof modules outside `Challenge.lean`, matching
+    of `Solution.lean` against the 9 statements in `Challenge.lean`, and that only the standard
+    axioms (`propext`, `Classical.choice`, `Quot.sound`) are used.
+
+review:
+  status: "unreviewed"
+  notes: >
+    No independent human peer review has been completed yet. The author directed the formalization
+    and reviewed the metadata and scope descriptions, while statement matching, compilation, and
+    axiom checks for the 9 declarations in `Challenge.lean` were performed mechanically via
+    `lake build`, `lake comparator`, and the Palomar preflight CI workflow.
